@@ -1,0 +1,27 @@
+# Sitio estático: se publica esta carpeta tal cual, sin build.
+[build]
+  publish = "."
+
+# Solo se permite lo propio: ni scripts, ni estilos, ni envíos a otros dominios.
+# Si se suma algo externo (analítica, mapa, video), hay que habilitarlo acá.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+    Strict-Transport-Security = "max-age=31536000"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+# Notas internas: no se muestran en el sitio publicado.
+[[redirects]]
+  from = "/README.md"
+  to = "/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/"
+  status = 301
+  force = true
