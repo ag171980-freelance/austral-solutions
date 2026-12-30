@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const $ = (s) => document.querySelector(s);
-  const MAIL = 'contacto@australsolutions.com.ar';
+  const MAIL = 'info@australsolutions.com.ar';
 
   /* ---------- Movimiento: carga, nieve y aparición al bajar ---------- */
   const raiz = document.documentElement;
@@ -263,20 +263,45 @@
     el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') revisar(n); });
     el.addEventListener('blur', () => { if (el.value.trim()) revisar(n); });
   });
-  form.addEventListener('input', () => { if (!enviando) aviso.textContent = ''; });
 
-  function avisar(texto, conMail) {
-    aviso.textContent = texto; // textContent: nunca se interpreta como HTML
+  // Notificación: verde si se envió, roja si no. La verde se va sola; la roja queda hasta cerrarla o reintentar.
+  const TOAST_MS = 10000;
+  let relojToast = 0;
+  const cerrarToast = () => { clearTimeout(relojToast); aviso.hidden = true; };
+  const contarToast = () => {
+    clearTimeout(relojToast);
+    if (aviso.classList.contains('ok')) relojToast = setTimeout(cerrarToast, TOAST_MS);
+  };
+  aviso.querySelector('button').addEventListener('click', cerrarToast);
+  aviso.addEventListener('pointerenter', () => clearTimeout(relojToast));
+  aviso.addEventListener('pointerleave', contarToast);
+
+  function avisar(ok, titulo, texto, conMail) {
+    const p = aviso.querySelector('.toast-texto');
+    aviso.querySelector('.toast-titulo').textContent = titulo;
+    p.textContent = texto; // textContent: nunca se interpreta como HTML
     if (conMail) {
       const v = (n) => limpiar(form.elements[n].value);
       const cuerpo = `${v('mensaje')}\n\n${v('nombre')}\n${v('contacto')}\nBusca: ${v('busca')}`;
       const a = document.createElement('a');
       a.href = `mailto:${MAIL}?subject=${encodeURIComponent('Consulta desde la web')}&body=${encodeURIComponent(cuerpo)}`;
-      a.textContent = 'Mandalo por mail';
-      aviso.append(' ', a);
+      a.textContent = 'mandalo por mail';
+      p.append(' Probá de nuevo o ', a, '.');
     }
-    aviso.focus();
+    aviso.classList.toggle('ok', ok);
+    aviso.classList.toggle('mal', !ok);
+    aviso.hidden = false;
+    contarToast();
   }
+
+  // Pase contra robots: contacto.php lo firma con la hora y no acepta envíos antes de 3 segundos
+  let pase = null;
+  async function pedirPase(signal) {
+    const r = await fetch(`${form.action}?pase`, { cache: 'no-store', signal });
+    if (!r.ok) throw new Error(r.status);
+    pase = { valor: (await r.json()).pase, hora: Date.now() };
+  }
+  form.addEventListener('focusin', () => { pedirPase().catch(() => { /* se pide de nuevo al enviar */ }); }, { once: true });
 
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
@@ -286,26 +311,34 @@
 
     const datos = new URLSearchParams();
     new FormData(form).forEach((v, k) => datos.append(k, limpiar(String(v))));
+    cerrarToast();
     enviando = true;
+    let rechazado = true; // seguro que no se envió: todavía no salió o el servidor contestó que no
     boton.disabled = true;
     boton.textContent = 'Enviando...';
     const corte = new AbortController();
     const reloj = setTimeout(() => corte.abort(), ESPERA_MS);
     try {
+      if (!pase || Date.now() - pase.hora > 3600000) await pedirPase(corte.signal);
+      await esperar(Math.max(0, pase.hora + 3500 - Date.now()));
+      datos.set('pase', pase.valor);
+      rechazado = false;
       const r = await fetch(form.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
         body: datos.toString(),
         signal: corte.signal,
       });
+      rechazado = !r.ok;
+      if (r.status === 403) pase = null; // el próximo intento pide otro
       const res = await r.json(); // si no es JSON, contestó otra cosa y no se da por enviado
-      if (r.status === 422 || r.status === 429) { avisar(res.mensaje); return; }
+      if (r.status === 422 || r.status === 429) { avisar(false, 'El mensaje no se envió', res.mensaje); return; }
       if (!r.ok || !res.ok) throw new Error(r.status);
       form.reset();
       campos.forEach((n) => form.elements[n].removeAttribute('aria-invalid'));
-      avisar('Recibimos tu mensaje. Gracias por escribirnos.');
+      avisar(true, 'Mensaje enviado', 'Lo recibimos. Gracias por escribirnos.');
     } catch (e) {
-      avisar('No pudimos confirmar el envío. Tus datos siguen en el formulario, probá de nuevo.', true);
+      avisar(false, rechazado ? 'El mensaje no se envió' : 'No pudimos confirmar el envío', 'Tus datos siguen en el formulario.', true);
     } finally {
       clearTimeout(reloj);
       enviando = false;

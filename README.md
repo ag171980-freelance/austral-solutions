@@ -24,7 +24,7 @@ Con `log` los mails no salen: quedan en `storage/mails.log`. `?theme=dark` fuerz
 ## Publicar en el hosting
 
 1. Subir el **contenido** de `public/` a `public_html/`, y `config/`, `lib/` y `storage/` **al lado** de `public_html/`, no adentro. `.htaccess` es un archivo oculto: revisar que haya subido.
-2. Crear las casillas `info@` y `contacto@`.
+2. Crear la casilla `info@`.
 3. Crear `config/config.php` en el hosting a partir del ejemplo, con la contraseña de `info@`, `'driver' => 'smtp'` y una `clave` al azar.
 4. Dar permiso de escritura a `storage/`.
 5. Activar el certificado SSL **antes** de subir `.htaccess`: redirige todo a https.
@@ -34,7 +34,7 @@ Hace falta PHP 7.4 o más nuevo, con `mbstring`, `openssl` y `curl`.
 
 ## Formulario
 
-`public/contacto.php` valida, frena robots (campo trampa, 5 envíos por hora y por visitante, solo desde este sitio), manda el mail a `info@` y avisa por Telegram. Si uno de los dos falla, la consulta llega por el otro y el error queda en el registro del servidor. Si la persona dejó un mail, "Responder" le escribe directo. No guarda los mensajes. Lo que llega es texto de desconocidos: no abrir enlaces sin mirar.
+`public/contacto.php` valida, frena robots (campo trampa, pase firmado que exige 3 segundos, solo desde este sitio, hasta 2 enlaces, sin repetidos, 5 envíos por hora y por visitante, 30 por hora entre todos; se ajusta en las constantes del principio), manda el mail a `info@` y avisa por Telegram. Si uno de los dos falla, la consulta llega por el otro y el error queda en el registro del servidor. Si la persona dejó un mail, "Responder" le escribe directo. No guarda los mensajes. Lo que llega es texto de desconocidos: no abrir enlaces sin mirar.
 
 ### Aviso por Telegram
 

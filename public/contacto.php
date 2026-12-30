@@ -8,7 +8,11 @@ declare(strict_types=1);
 use PHPMailer\PHPMailer\PHPMailer;
 
 const RAIZ = __DIR__ . '/..';
-const MAX_POR_HORA = 5;
+const MAX_POR_HORA = 5;        // por visitante
+const MAX_TOTAL_POR_HORA = 30; // entre todos: frena ataques hechos desde muchas direcciones
+const MAX_ENLACES = 2;
+const PASE_MINIMO = 3;         // segundos: nadie completa el formulario más rápido
+const PASE_MAXIMO = 7200;
 
 ini_set('display_errors', '0');
 mb_internal_encoding('UTF-8');
@@ -45,20 +49,62 @@ function campo(string $nombre, bool $variasLineas = false): string
     return trim($valor);
 }
 
-/** Cuenta los envíos de la última hora por visitante. Guarda un código, no la IP. */
-function superaLimite(string $clave): bool
+/** Pase firmado con la hora. La página lo pide al empezar a completar el formulario. */
+function crearPase(string $clave): string
+{
+    $datos = time() . '.' . bin2hex(random_bytes(8));
+    return $datos . '.' . hash_hmac('sha256', "pase|$datos", $clave);
+}
+
+function paseValido(string $pase, string $clave): bool
+{
+    $partes = explode('.', $pase);
+    if (count($partes) !== 3 || !hash_equals(hash_hmac('sha256', "pase|$partes[0].$partes[1]", $clave), $partes[2])) {
+        return false;
+    }
+    $edad = time() - (int) $partes[0];
+    return $edad >= PASE_MINIMO && $edad <= PASE_MAXIMO;
+}
+
+/** El envío tiene que venir de este mismo sitio. Los navegadores siempre lo informan. */
+function vieneDeAca(): bool
+{
+    $origen = $_SERVER['HTTP_ORIGIN'] ?? $_SERVER['HTTP_REFERER'] ?? '';
+    $partes = parse_url($origen) ?: [];
+    $host = ($partes['host'] ?? '') . (isset($partes['port']) ? ':' . $partes['port'] : '');
+    return $host !== '' && strcasecmp($host, $_SERVER['HTTP_HOST'] ?? '') === 0;
+}
+
+/** Quién envía. En IPv6 cada conexión tiene millones de direcciones: se cuenta la red (/64). */
+function visitante(): string
+{
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    $binaria = @inet_pton($ip);
+    return $binaria !== false && strlen($binaria) === 16 && strpos($ip, '.') === false
+        ? bin2hex(substr($binaria, 0, 8))
+        : $ip;
+}
+
+/** Carpeta de los controles. Guarda códigos, no IP ni mensajes, y los borra al día siguiente. */
+function carpetaLimite(): ?string
 {
     $carpeta = RAIZ . '/storage/limite';
     if (!is_dir($carpeta) && !@mkdir($carpeta, 0750, true) && !is_dir($carpeta)) {
         error_log('contacto: no se puede escribir en storage');
-        return false; // mejor recibir una consulta de más que perderla
+        return null; // mejor recibir una consulta de más que perderla
     }
     foreach (glob($carpeta . '/*') ?: [] as $viejo) {
-        if (filemtime($viejo) < time() - 3600) {
+        if (filemtime($viejo) < time() - 86400) {
             @unlink($viejo);
         }
     }
-    $archivo = @fopen($carpeta . '/' . hash_hmac('sha256', $_SERVER['REMOTE_ADDR'] ?? '', $clave), 'c+');
+    return $carpeta;
+}
+
+/** Suma un envío a la cuenta de la última hora, salvo que ya haya llegado al máximo. */
+function superaLimite(?string $carpeta, string $codigo, int $maximo): bool
+{
+    $archivo = $carpeta === null ? false : @fopen("$carpeta/$codigo", 'c+');
     if (!$archivo) {
         return false;
     }
@@ -67,7 +113,7 @@ function superaLimite(string $clave): bool
         explode("\n", (string) stream_get_contents($archivo)),
         static function (string $m): bool { return (int) $m > time() - 3600; }
     );
-    $supera = count($marcas) >= MAX_POR_HORA;
+    $supera = count($marcas) >= $maximo;
     if (!$supera) {
         $marcas[] = (string) time();
         ftruncate($archivo, 0);
@@ -137,24 +183,37 @@ function enviarTelegram(array $config, string $texto): bool
     return true;
 }
 
+$config = is_file(RAIZ . '/config/config.php') ? require RAIZ . '/config/config.php' : null;
+if (!is_array($config)) {
+    error_log('contacto: falta config/config.php');
+    responder(500, 'No pudimos enviar el mensaje.');
+}
+// Sin clave propia se arma una con el resto de la configuración, que también es secreta
+$clave = (string) ($config['clave'] ?? '') ?: hash('sha256', serialize($config));
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && isset($_GET['pase'])) {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode(['pase' => crearPase($clave)]);
+    exit;
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Location: ./#contacto', true, 303);
     exit;
 }
 
-// Solo se aceptan envíos hechos desde este mismo sitio.
-$origen = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origen !== '') {
-    $partes = parse_url($origen);
-    $host = ($partes['host'] ?? '') . (isset($partes['port']) ? ':' . $partes['port'] : '');
-    if (strcasecmp($host, $_SERVER['HTTP_HOST'] ?? '') !== 0) {
-        responder(403, 'No pudimos recibir el mensaje.');
-    }
+if (!vieneDeAca()) {
+    responder(403, 'No pudimos recibir el mensaje.');
 }
 
 // Campo trampa: las personas no lo ven. Al robot se le dice que salió bien.
 if (campo('sitio') !== '') {
     responder(200, 'Recibimos tu mensaje. Gracias por escribirnos.');
+}
+
+if (!paseValido(campo('pase'), $clave)) {
+    responder(403, 'No pudimos recibir el mensaje. Volvé al inicio, recargá la página y probá de nuevo, o escribinos por WhatsApp.');
 }
 
 $nombre = campo('nombre');
@@ -177,13 +236,22 @@ if (mb_strlen($mensaje) < 10 || mb_strlen($mensaje) > 2000) {
     responder(422, 'El mensaje tiene que tener entre 10 y 2000 caracteres.');
 }
 
-$config = is_file(RAIZ . '/config/config.php') ? require RAIZ . '/config/config.php' : null;
-if (!is_array($config)) {
-    error_log('contacto: falta config/config.php');
-    responder(500, 'No pudimos enviar el mensaje.');
+if (preg_match_all('~(?:https?://|\bwww\.)\S+~iu', $mensaje) > MAX_ENLACES) {
+    responder(422, 'El mensaje puede tener hasta ' . MAX_ENLACES . ' enlaces. Sacá alguno y probá de nuevo.');
 }
-if (superaLimite((string) $config['clave'])) {
+
+$carpeta = carpetaLimite();
+// El mismo mensaje de la misma persona ya llegó: se le confirma, pero no se manda otra vez
+$repetido = 'mensaje-' . hash_hmac('sha256', mb_strtolower("$contacto|$mensaje"), $clave);
+if ($carpeta !== null && is_file("$carpeta/$repetido")) {
+    responder(200, 'Recibimos tu mensaje. Gracias por escribirnos.');
+}
+if (superaLimite($carpeta, 'visitante-' . hash_hmac('sha256', visitante(), $clave), MAX_POR_HORA)) {
     responder(429, 'Ya recibimos varios mensajes tuyos. Probá más tarde o escribinos por WhatsApp.');
+}
+if (superaLimite($carpeta, 'total', MAX_TOTAL_POR_HORA)) {
+    error_log('contacto: se llegó al tope de envíos por hora');
+    responder(429, 'Estamos recibiendo muchos mensajes. Probá más tarde o escribinos por WhatsApp.');
 }
 
 $cuerpo = "Consulta desde australsolutions.com.ar\n\n"
@@ -195,6 +263,9 @@ $cuerpo = "Consulta desde australsolutions.com.ar\n\n"
 
 if ($config['driver'] === 'log') { // en local: no manda nada, lo deja anotado
     file_put_contents(RAIZ . '/storage/mails.log', date('c') . "\nPara: {$config['para']}\n$cuerpo\n=====\n", FILE_APPEND | LOCK_EX);
+    if ($carpeta !== null) {
+        @touch("$carpeta/$repetido");
+    }
     responder(200, 'Recibimos tu mensaje. Gracias por escribirnos.');
 }
 
@@ -202,5 +273,8 @@ $porMail = enviarMail($config, "Consulta de $nombre: $busca", $cuerpo, $esMail ?
 $porTelegram = enviarTelegram($config, $cuerpo);
 if (!$porMail && !$porTelegram) {
     responder(502, 'No pudimos enviar el mensaje.');
+}
+if ($carpeta !== null) {
+    @touch("$carpeta/$repetido"); // recién ahora: si falló, se puede reintentar
 }
 responder(200, 'Recibimos tu mensaje. Gracias por escribirnos.');

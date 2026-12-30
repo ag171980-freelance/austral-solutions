@@ -1,0 +1,21 @@
+# Este archivo va en public_html/ del hosting, NO dentro de austral-solutions/.
+# Hace que australsolutions.com.ar muestre austral-solutions/public/.
+# Los demás dominios del hosting siguen igual.
+RewriteEngine On
+
+# Una sola dirección: https y sin www. Va acá para que no aparezca la carpeta en la dirección.
+RewriteCond %{HTTP_HOST} ^www\.australsolutions\.com\.ar$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://australsolutions.com.ar%{REQUEST_URI} [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^australsolutions\.com\.ar$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://australsolutions.com.ar%{REQUEST_URI} [R=301,L]
+
+# La carpeta que se muestra.
+RewriteCond %{HTTP_HOST} ^australsolutions\.com\.ar$ [NC]
+RewriteCond %{REQUEST_URI} !^/austral-solutions/public/
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ /austral-solutions/public/$1 [L]

@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/js/tema.js"></script>
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/styles.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -25,7 +25,7 @@
   "name": "Austral Solutions",
   "url": "https://australsolutions.com.ar/",
   "description": "Webs, tiendas online y sistemas de gestión a medida para comercios y pymes.",
-  "email": "contacto@australsolutions.com.ar",
+  "email": "info@australsolutions.com.ar",
   "telephone": "+5491123892614",
   "areaServed": "AR",
   "founder": {"@type": "Person", "name": "Alexis Nicolas Gutierrez", "jobTitle": "Desarrollador web"}
@@ -353,7 +353,7 @@
         <p>No hace falta que sepas de sistemas. Contanos qué te complica hoy y lo vemos juntos.</p>
         <a class="btn btn-nieve btn-wa" href="https://wa.me/5491123892614?text=Hola%2C%20te%20escribo%20desde%20la%20web%20de%20Austral%20Solutions." target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M187.3,159.06A36.09,36.09,0,0,1,152,188a84.09,84.09,0,0,1-84-84A36.09,36.09,0,0,1,96.94,68.7,12,12,0,0,1,110,75.1l11.48,23a12,12,0,0,1-.75,12l-8.52,12.78a44.56,44.56,0,0,0,20.91,20.91l12.78-8.52a12,12,0,0,1,12-.75l23,11.48A12,12,0,0,1,187.3,159.06ZM236,128A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></svg>Escribinos por WhatsApp</a>
         <p>+54 9 11 2389-2614</p>
-        <p><a href="mailto:contacto@australsolutions.com.ar">contacto@australsolutions.com.ar</a></p>
+        <p><a href="mailto:info@australsolutions.com.ar">info@australsolutions.com.ar</a></p>
       </div>
 
       <form id="form" action="contacto.php" method="post">
@@ -382,9 +382,9 @@
           <textarea id="f-mensaje" name="mensaje" rows="4" minlength="10" maxlength="2000" required aria-describedby="e-mensaje"></textarea>
           <p class="error" id="e-mensaje"></p>
         </div>
+        <noscript><p class="nota">Para usar el formulario hace falta tener JavaScript activado. También podés escribirnos por WhatsApp o por mail.</p></noscript>
         <button class="btn btn-cielo" type="submit">Enviar mensaje</button>
         <p class="nota">Usamos tus datos solo para responderte. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
-        <p class="aviso" id="aviso" role="status" tabindex="-1"></p>
       </form>
     </div>
   </section>
@@ -401,7 +401,7 @@
     <a href="#valores">Cómo trabajamos</a>
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#preguntas">Preguntas</a>
-    <a href="mailto:contacto@australsolutions.com.ar">contacto@australsolutions.com.ar</a>
+    <a href="mailto:info@australsolutions.com.ar">info@australsolutions.com.ar</a>
   </div>
   <div class="pie-legal ancho">
     <p>© 2026 Austral Solutions, de Alexis Nicolas Gutierrez</p>
@@ -415,6 +415,14 @@
   </div>
 </footer>
 <a class="wa" id="wa" href="https://wa.me/5491123892614?text=Hola%2C%20te%20escribo%20desde%20la%20web%20de%20Austral%20Solutions." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg width="30" height="30" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M187.3,159.06A36.09,36.09,0,0,1,152,188a84.09,84.09,0,0,1-84-84A36.09,36.09,0,0,1,96.94,68.7,12,12,0,0,1,110,75.1l11.48,23a12,12,0,0,1-.75,12l-8.52,12.78a44.56,44.56,0,0,0,20.91,20.91l12.78-8.52a12,12,0,0,1,12-.75l23,11.48A12,12,0,0,1,187.3,159.06ZM236,128A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></svg></a>
-<script src="assets/js/app.js" defer></script>
+<!-- Resultado del formulario. Phosphor: check-circle-bold, warning-circle-bold, x-bold -->
+<div aria-live="assertive">
+  <div class="toast" id="aviso" hidden>
+    <svg class="toast-ok" width="26" height="26" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176.49,95.51a12,12,0,0,1,0,17l-56,56a12,12,0,0,1-17,0l-24-24a12,12,0,1,1,17-17L112,143l47.51-47.52A12,12,0,0,1,176.49,95.51ZM236,128A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></svg><svg class="toast-mal" width="26" height="26" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm-12-80V80a12,12,0,0,1,24,0v52a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,172Z"/></svg>
+    <div><p class="toast-titulo"></p><p class="toast-texto"></p></div>
+    <button type="button" aria-label="Cerrar aviso"><svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
+  </div>
+</div>
+<script src="assets/js/app.js?v=3" defer></script>
 </body>
 </html>

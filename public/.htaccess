@@ -13,6 +13,11 @@ ErrorDocument 404 /404.php
   RewriteCond %{HTTP_HOST} ^www\.australsolutions\.com\.ar$ [NC]
   RewriteRule ^ https://australsolutions.com.ar%{REQUEST_URI} [R=301,L]
 
+  # En el hosting esta carpeta también se ve desde los otros dominios: ahí no existe.
+  RewriteCond %{HTTP_HOST} !^(www\.)?australsolutions\.com\.ar$ [NC]
+  RewriteCond %{REQUEST_URI} ^/austral-solutions/
+  RewriteRule ^ - [R=404,L]
+
   # Archivos ocultos (.git, .env): como si no existieran. .well-known lo usa el certificado.
   RewriteRule (^|/)\.(?!well-known) 404.php [L]
 
