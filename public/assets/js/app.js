@@ -300,6 +300,7 @@
     const r = await fetch(`${form.action}?pase`, { cache: 'no-store', signal });
     if (!r.ok) throw new Error(r.status);
     pase = { valor: (await r.json()).pase, hora: Date.now() };
+    return pase;
   }
   form.addEventListener('focusin', () => { pedirPase().catch(() => { /* se pide de nuevo al enviar */ }); }, { once: true });
 
@@ -319,18 +320,22 @@
     const corte = new AbortController();
     const reloj = setTimeout(() => corte.abort(), ESPERA_MS);
     try {
-      if (!pase || Date.now() - pase.hora > 3600000) await pedirPase(corte.signal);
-      await esperar(Math.max(0, pase.hora + 3500 - Date.now()));
-      datos.set('pase', pase.valor);
-      rechazado = false;
-      const r = await fetch(form.action, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-        body: datos.toString(),
-        signal: corte.signal,
-      });
-      rechazado = !r.ok;
-      if (r.status === 403) pase = null; // el próximo intento pide otro
+      const mandar = async () => {
+        const p = pase && Date.now() - pase.hora < 3600000 ? pase : await pedirPase(corte.signal);
+        await esperar(Math.max(0, p.hora + 3500 - Date.now()));
+        datos.set('pase', p.valor);
+        rechazado = false;
+        const resp = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+          body: datos.toString(),
+          signal: corte.signal,
+        });
+        rechazado = !resp.ok;
+        return resp;
+      };
+      let r = await mandar();
+      if (r.status === 403) { pase = null; r = await mandar(); } // pase rechazado: se prueba una vez con otro
       const res = await r.json(); // si no es JSON, contestó otra cosa y no se da por enviado
       if (r.status === 422 || r.status === 429) { avisar(false, 'El mensaje no se envió', res.mensaje); return; }
       if (!r.ok || !res.ok) throw new Error(r.status);

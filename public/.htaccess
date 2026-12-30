@@ -30,6 +30,10 @@ ErrorDocument 404 /404.php
 
 # Solo se permite lo propio. Al sumar Tag Manager o Analytics hay que habilitarlos en esta línea.
 <IfModule mod_headers.c>
+  # Las páginas se revisan en cada visita: una versión vieja guardada rompe el formulario
+  <FilesMatch "\.html$">
+    Header always set Cache-Control "no-cache"
+  </FilesMatch>
   Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
   Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
