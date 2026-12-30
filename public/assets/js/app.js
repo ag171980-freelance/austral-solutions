@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const $ = (s) => document.querySelector(s);
-  const MAIL = 'devnicolasg@gmail.com';
+  const MAIL = 'contacto@australsolutions.com.ar';
 
   /* ---------- Movimiento: carga, nieve y aparición al bajar ---------- */
   const raiz = document.documentElement;
@@ -71,8 +71,8 @@
 
   // Lo que aparece al bajar. Cada grupo entra escalonado.
   function prepararAparicion() {
-    const grupos = ['.resuelve > h2', '.pantalla', '.casos', '.proyectos-cab > *', '.tarjeta', '.valores h2', '.valores dl > *', '.proceso h2',
-      '.proceso li', '.preguntas > h2', '.lista details', '.contacto-txt > *', '#form'];
+    const grupos = ['.resuelve > h2', '.pantalla', '.casos', '.proyectos > h2', '.trabajo', '.valores h2', '.valores dl > *', '.proceso h2',
+      '.proceso li', '.autor > *', '.preguntas > h2', '.lista details', '.contacto-txt > *', '#form'];
     const lista = [];
     grupos.forEach((s) => document.querySelectorAll(s).forEach((el, i) => {
       el.classList.add('ap');
@@ -87,8 +87,6 @@
         if (!e.isIntersecting) return;
         e.target.classList.add('visto');
         if (e.target === foto.parentElement) foto.classList.add('visto');
-        // Las tarjetas entran juntas: la que asoma al costado también tiene que verse
-        if (e.target.matches('.tarjeta')) document.querySelectorAll('.tarjeta').forEach((x) => x.classList.add('visto'));
         ver.unobserve(e.target);
       }), { threshold: 0.1, rootMargin: '99999px 0px -6% 0px' });
       lista.forEach((el) => ver.observe(el));
@@ -136,7 +134,7 @@
   new ResizeObserver(ubicar).observe(menu);
 
   // Sección actual: la que cruza el centro de la pantalla
-  const secciones = ['resolvemos', 'proyectos', 'valores', 'proceso', 'preguntas'].map((id) => document.getElementById(id));
+  const secciones = ['resolvemos', 'proyectos', 'valores', 'proceso', 'sobre-mi', 'preguntas'].map((id) => document.getElementById(id));
   const enCentro = new Set();
   const centro = new IntersectionObserver((es) => {
     es.forEach((e) => enCentro[e.isIntersecting ? 'add' : 'delete'](e.target));
@@ -147,6 +145,26 @@
     ubicar();
   }, { rootMargin: '-50% 0px -50% 0px' });
   secciones.forEach((s) => centro.observe(s));
+
+  /* Menú desplegable (pantallas chicas) */
+  const nav = $('.nav');
+  const burger = $('#burger');
+  opciones.forEach((o, i) => o.style.setProperty('--i', i));
+  function abrirMenu(si) {
+    nav.classList.toggle('abierto', si);
+    burger.setAttribute('aria-expanded', String(si));
+    burger.setAttribute('aria-label', si ? 'Cerrar el menú' : 'Abrir el menú');
+  }
+  const abierto = () => nav.classList.contains('abierto');
+  burger.addEventListener('click', () => abrirMenu(!abierto()));
+  opciones.forEach((o) => o.addEventListener('click', () => abrirMenu(false)));
+  document.addEventListener('click', (e) => { if (abierto() && !nav.contains(e.target)) abrirMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && abierto()) { abrirMenu(false); burger.focus(); } });
+  nav.addEventListener('focusout', (e) => { if (abierto() && e.relatedTarget && !nav.contains(e.relatedTarget)) abrirMenu(false); });
+  matchMedia('(min-width: 1100px)').addEventListener('change', () => abrirMenu(false));
+
+  /* WhatsApp flotante: se esconde mientras se ve Contacto */
+  new IntersectionObserver(([e]) => $('#wa').classList.toggle('oculto', e.isIntersecting), { rootMargin: '0px 0px -20% 0px' }).observe($('#contacto'));
 
   /* ¿Te pasa algo de esto?: al elegir un caso se muestra su imagen */
   const casos = $('.casos');
@@ -168,27 +186,15 @@
   });
   new ResizeObserver(() => elegir(caso.findIndex((c) => c.classList.contains('activo')))).observe(casos);
 
-  /* Carrusel de proyectos */
-  const carril = $('#carril');
-  const tarjetas = [...carril.children];
-  const antes = $('#antes');
-  const despues = $('#despues');
-  const mover = (d) => carril.scrollBy({ left: d * (tarjetas[0].offsetWidth + 24) });
-  antes.addEventListener('click', () => mover(-1));
-  despues.addEventListener('click', () => mover(1));
-  // Cada flecha se apaga cuando la primera o la última tarjeta ya se ve entera.
-  const vista = new IntersectionObserver((es) => es.forEach((e) => {
-    const entera = e.intersectionRatio >= 0.95;
-    if (e.target === tarjetas[0]) antes.disabled = entera;
-    if (e.target === tarjetas[tarjetas.length - 1]) despues.disabled = entera;
-  }), { root: carril, threshold: [0, 0.95] });
-  tarjetas.forEach((t) => vista.observe(t));
-
   /* Detalle de cada proyecto */
   document.querySelectorAll('[data-abre]').forEach((b) => b.addEventListener('click', () => {
     const d = document.getElementById(b.dataset.abre);
     d.showModal();
     d.scrollTop = 0;
+  }));
+  // En la galería, tocar cualquier parte de la imagen también abre el detalle
+  document.querySelectorAll('.trabajo-img').forEach((t) => t.addEventListener('click', (e) => {
+    if (!e.target.closest('a, button')) t.querySelector('[data-abre]').click();
   }));
   document.querySelectorAll('.detalle').forEach((d) => d.addEventListener('click', (e) => {
     if (e.target === d || e.target.closest('.cerrar')) d.close(); // fondo o cruz
@@ -205,18 +211,11 @@
     try { localStorage.setItem('austral-theme', t); } catch (e) { /* sin guardar */ }
   });
 
-  /* Formulario
-     Lo recibe Netlify Forms, así que solo envía en el sitio publicado. En local
-     un POST a un HTML también responde 200 y parecería enviado: por eso se avisa
-     en vez de simular.
-     Estas validaciones ayudan a quien escribe, no son una barrera: cualquiera
-     puede mandar un POST a mano. Lo que llega hay que tratarlo siempre como
-     texto. Si un día se guarda en una base propia, validar otra vez en el
-     servidor y usar consultas preparadas. */
+  /* Formulario: lo recibe contacto.php, que valida otra vez y manda el mail.
+     Estas validaciones ayudan a quien escribe, no son una barrera. */
   const form = $('#form');
   const aviso = $('#aviso');
   const boton = form.querySelector('[type=submit]');
-  const esLocal = location.protocol === 'file:' || /^(localhost$|127\.|192\.168\.|10\.)/.test(location.hostname);
   const ESPERA_MS = 15000;
   let enviando = false;
   form.noValidate = true;
@@ -284,7 +283,6 @@
     if (enviando) return;
     const malos = campos.filter((n) => !revisar(n));
     if (malos.length) { form.elements[malos[0]].focus(); return; }
-    if (esLocal) { avisar('Los datos están bien, pero el envío funciona recién con el sitio publicado.', true); return; }
 
     const datos = new URLSearchParams();
     new FormData(form).forEach((v, k) => datos.append(k, limpiar(String(v))));
@@ -294,13 +292,15 @@
     const corte = new AbortController();
     const reloj = setTimeout(() => corte.abort(), ESPERA_MS);
     try {
-      const r = await fetch('/', {
+      const r = await fetch(form.action, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
         body: datos.toString(),
         signal: corte.signal,
       });
-      if (!r.ok) throw new Error(r.status);
+      const res = await r.json(); // si no es JSON, contestó otra cosa y no se da por enviado
+      if (r.status === 422 || r.status === 429) { avisar(res.mensaje); return; }
+      if (!r.ok || !res.ok) throw new Error(r.status);
       form.reset();
       campos.forEach((n) => form.elements[n].removeAttribute('aria-invalid'));
       avisar('Recibimos tu mensaje. Gracias por escribirnos.');

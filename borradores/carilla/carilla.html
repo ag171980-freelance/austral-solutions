@@ -1,0 +1,45 @@
+<!-- Ficha de Carilla, para volver a sumarla cuando esté operativa.
+     1. Pasar carilla*.webp a public/assets/img/
+     2. Pegar la tarjeta en el carrusel y el dialog debajo, en public/index.html -->
+
+      <li class="tarjeta">
+        <img src="assets/img/carilla.webp" width="2160" height="1350" loading="lazy" alt="Carilla: el pedido en el celular del cliente y el panel del local">
+        <div class="tarjeta-pie">
+          <div>
+            <h3>Carilla</h3>
+            <p>Pedidos de impresión por QR</p>
+          </div>
+          <button type="button" class="btn btn-cielo" data-abre="d-carilla" aria-label="Ver más sobre Carilla">Ver más</button>
+        </div>
+      </li>
+
+  <dialog class="detalle" id="d-carilla" aria-labelledby="dt-carilla">
+    <div class="detalle-cab">
+      <h2 id="dt-carilla">Carilla</h2>
+      <button type="button" class="cerrar" aria-label="Cerrar"><svg width="22" height="22" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
+    </div>
+    <div class="detalle-cuerpo">
+      <p class="bajada">Sistema de pedidos de impresión para kioscos, locutorios y fotocopiadoras.</p>
+      <div class="detalle-txt">
+        <div>
+          <h3>El problema</h3>
+          <p>Los archivos llegan por mail y WhatsApp, y cada trabajo se calcula y se cobra en el mostrador.</p>
+        </div>
+        <div>
+          <h3>La solución</h3>
+          <p>El cliente escanea un QR, sube el archivo y paga con Mercado Pago. El local recibe el pedido en un panel, ya cobrado y listo para imprimir.</p>
+        </div>
+      </div>
+      <!-- Cuando la demo de Carilla tenga dirección pública:
+      <a class="btn btn-cielo" href="https://..." target="_blank" rel="noopener">Ir a la página</a> -->
+      <figure>
+        <img src="assets/img/carilla-pago.webp" width="2160" height="1350" loading="lazy" alt="Total del pedido y botón para pagar con Mercado Pago">
+        <figcaption>El precio se calcula solo y el cliente paga desde el celular.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/carilla-estado.webp" width="2160" height="1350" loading="lazy" alt="Estado del pedido en el celular y el pedido nuevo en el panel del local">
+        <figcaption>El pedido entra al panel del local y el cliente sigue su estado.</figcaption>
+      </figure>
+    </div>
+  </dialog>
+

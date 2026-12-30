@@ -1,6 +1,6 @@
 # Sitio estático: se publica esta carpeta tal cual, sin build.
 [build]
-  publish = "."
+  publish = "public"
 
 # Solo se permite lo propio: ni scripts, ni estilos, ni envíos a otros dominios.
 # Si se suma algo externo (analítica, mapa, video), hay que habilitarlo acá.

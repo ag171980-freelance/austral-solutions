@@ -1,0 +1,47 @@
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Una sola dirección: https y sin www. No afecta a la copia local.
+  RewriteCond %{HTTP_HOST} ^(www\.)?australsolutions\.com\.ar$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://australsolutions.com.ar%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.australsolutions\.com\.ar$ [NC]
+  RewriteRule ^ https://australsolutions.com.ar%{REQUEST_URI} [R=301,L]
+
+  # Archivos ocultos (.git, .env): como si no existieran. .well-known lo usa el certificado.
+  RewriteRule (^|/)\.(?!well-known) 404.php [L]
+
+  # Lo que no existe va a la página 404. Algunos servidores (LiteSpeed) ignoran ErrorDocument.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ 404.php [L]
+</IfModule>
+
+# Solo se permite lo propio. Al sumar Tag Manager o Analytics hay que habilitarlos en esta línea.
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 hour"
+  ExpiresByType text/javascript "access plus 1 hour"
+  ExpiresByType application/javascript "access plus 1 hour"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml
+</IfModule>
