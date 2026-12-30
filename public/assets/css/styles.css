@@ -100,30 +100,25 @@ h1{font-size:clamp(2.5rem,min(4.3vw,7.8vh),4.8rem);line-height:1.03;max-width:11
 
 /* Qué resolvemos */
 .resuelve{padding-top:clamp(48px,6vw,96px)}
-.resuelve-grilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,72px);margin-top:clamp(24px,3vw,44px)}
-/* Igual que en el menú: una placa se desliza hasta el caso elegido (app.js le pasa --y y --h) */
-.casos{list-style:none;padding:0;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
-.casos::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:var(--h,0);transform:translateY(var(--y,0));border-radius:20px;background:var(--hielo)}
-.caso{position:relative;padding:clamp(18px,1.7vw,28px) clamp(20px,2vw,32px)}
-.caso h3{font-size:clamp(1.3rem,1.9vw,1.75rem);line-height:1.15}
-.caso button{padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
-.caso button::after{content:"";position:absolute;inset:0;border-radius:20px}
-.caso button:focus-visible{outline:0}
-.caso button:focus-visible::after{outline:3px solid var(--acento)}
-.caso p{margin-top:8px;color:var(--tinta-2);font-size:1.0625rem}
-.caso.activo h3{color:var(--acento)}
-.pantalla{--aire:clamp(24px,3vw,52px);position:relative;overflow:hidden;min-height:clamp(420px,36vw,640px);border-radius:24px;background:var(--cielo)}
-.pantalla img{position:absolute;left:var(--aire);top:var(--aire);width:calc(100% - var(--aire));height:calc(100% - var(--aire));object-fit:cover;object-position:0 0;border-radius:14px 0 0 0;opacity:0;visibility:hidden}
-/* Estas dos van enteras y centradas; las otras sangran por el borde */
-.pantalla img:is([src*=cobros],[src*=r-web]){inset:0;margin:auto;width:min(546px,78%);height:auto;border-radius:14px}
-.pantalla img[src*=r-web]{width:86%}
-.pantalla img.activo{opacity:1;visibility:visible}
-@media (prefers-reduced-motion:no-preference){
-  .casos.desliza::before{transition:transform .45s cubic-bezier(.45,.05,.2,1),height .45s cubic-bezier(.45,.05,.2,1)}
-  .caso h3{transition:color .3s}
-  .pantalla img{transform:translateY(26px);transition:opacity .35s,transform .6s var(--suave),visibility 0s .35s}
-  .pantalla img.activo{transform:none;transition-delay:.08s,.08s,0s}
-}
+/* Mosaico: una placa alta, una ancha y dos chicas. Las capturas sangran por el borde. */
+.casos{list-style:none;padding:0;margin-top:clamp(24px,3vw,44px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.caso{--aire:clamp(22px,2.1vw,38px);grid-column:span 4;display:flex;flex-direction:column;overflow:hidden;padding:var(--aire) 0 0 var(--aire);border-radius:24px;background:var(--hielo)}
+.caso:first-child{grid-column:span 5;grid-row:span 2}
+.caso.ancha{grid-column:span 7;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;column-gap:var(--aire);padding:var(--aire);background:var(--cielo);color:#fdfeff}
+.caso:nth-child(3){grid-column:6/span 4}
+.caso:nth-child(n+3) h3{font-size:clamp(1.3rem,1.55vw,1.5rem)}
+.caso:nth-child(4){grid-column:10/span 3}
+.caso h3{padding-right:var(--aire);font-size:clamp(1.35rem,1.9vw,1.85rem);line-height:1.12}
+.caso p{margin-top:10px;padding-right:var(--aire);color:var(--tinta-2);font-size:1.0625rem;line-height:1.5}
+.caso.ancha :is(h3,p){padding-right:0}
+.caso.ancha p{color:#dbe7ef}
+.caso-img{flex:1;min-height:clamp(190px,17vw,300px);margin-top:var(--aire);position:relative}
+.caso-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:14px 0 0 0}
+.ancha .caso-img{grid-area:1/2/span 2;align-self:center;min-height:0;margin:0}
+.ancha .caso-img img{position:static;height:auto;border-radius:14px}
+.casos-mas{margin-top:clamp(24px,2.4vw,40px);font-size:clamp(1.15rem,1.5vw,1.4rem);line-height:1.4}
+.casos-mas a{color:var(--acento);font-weight:550}
+.caso-img img[src*=tienda]{padding:14px 0 0 16px;background:#f3f3f5}
 
 /* Proceso: el glaciar arriba, los pasos sobre el agua */
 .proceso{position:relative;isolation:isolate;overflow:hidden;color:#fdfeff;background:#101c2c}
@@ -261,14 +256,17 @@ legend,.campo label{display:block;padding:0;margin-bottom:9px;font-weight:550;fo
 .pie-legal{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;margin-top:28px;padding-top:20px;border-top:1px solid rgb(238 245 251/.2);font-size:.95rem}
 .pie-legal p{margin-right:auto;padding-block:8px}
 .pie-legal a{padding-block:8px;text-decoration:none}
+.pie-legal p a{text-decoration:underline;text-decoration-thickness:1px}
 .pie-legal a:hover{text-decoration:underline}
 .pie-legal:first-child{margin-top:0;padding-top:0;border:0}
 
 /* WhatsApp flotante: se esconde al llegar a Contacto, donde ya está el botón grande */
-.wa{position:fixed;z-index:9;right:clamp(16px,2.4vw,32px);bottom:calc(clamp(16px,2.4vw,32px) + env(safe-area-inset-bottom));display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#25d366;color:#06281a;box-shadow:0 14px 30px -10px rgb(3 20 44/.6)}
-.wa:hover{background:#3be07a}
+.wa{position:fixed;z-index:9;right:clamp(16px,2.4vw,32px);bottom:calc(clamp(16px,2.4vw,32px) + env(safe-area-inset-bottom));width:68px;height:68px;border-radius:50%}
+/* El dibujo ya trae su globo verde: la sombra sigue esa forma */
+.wa img{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgb(3 20 44/.35))}
+.wa:hover img{transform:scale(1.07)}
 .wa.oculto{opacity:0;visibility:hidden;transform:translateY(16px) scale(.9)}
-@media (prefers-reduced-motion:no-preference){.wa{transition:background-color .2s,opacity .3s,transform .4s var(--suave),visibility .3s}}
+@media (prefers-reduced-motion:no-preference){.wa{transition:opacity .3s,transform .4s var(--suave),visibility .3s}.wa img{transition:transform .3s var(--suave)}}
 
 /* Términos y privacidad */
 .nav-simple{grid-template-columns:1fr auto}
@@ -312,9 +310,10 @@ legend,.campo label{display:block;padding:0;margin-bottom:9px;font-weight:550;fo
   .nav.abierto .nav-opcs{visibility:visible;opacity:1;transform:none;clip-path:inset(0 0 0 0 round 20px)}
 }
 @media (max-width:1099px){
-  .resuelve-grilla{grid-template-columns:minmax(0,1fr)}
-  /* La imagen queda a la vista mientras se recorren los casos */
-  .pantalla{order:-1;position:sticky;top:90px;z-index:1;align-self:start;min-height:0;aspect-ratio:16/10}
+  .caso:nth-child(n){grid-column:span 6;grid-row:auto}
+  .caso:is(:first-child,.ancha){grid-column:1/-1}
+  .caso:first-child .caso-img{min-height:380px}
+  .caso-img{min-height:260px}
   .proceso ol{grid-template-columns:repeat(2,minmax(0,1fr))}
   .preguntas{grid-template-columns:minmax(0,1fr)}
   .contacto-grilla{grid-template-columns:minmax(0,1fr)}
@@ -324,12 +323,12 @@ legend,.campo label{display:block;padding:0;margin-bottom:9px;font-weight:550;fo
   .nav{top:12px;gap:0}
   .nav .marca,.nav .btn{height:54px}
   .nav .marca{gap:8px;padding:0 clamp(10px,4vw,16px);font-size:clamp(.85rem,4.2vw,1.15rem)}
-  .nav .marca svg{width:clamp(23px,7.2vw,30px);height:auto}
+  .nav .marca svg{width:clamp(24px,24vw - 52px,50px);height:auto}
   .nav .btn{padding:0 clamp(12px,4.4vw,18px)}
   .nav:not(.nav-simple){gap:8px}
   .js .burger,.nav-tema{width:54px;height:54px}
   .nav-der{gap:8px}
-  .wa{width:56px;height:56px}
+  .wa{width:62px;height:62px}
   .toast{top:78px;right:16px}
   .pie-legal{flex-direction:column;align-items:flex-start}
   .pie{padding-bottom:88px} /* lugar para el botón de WhatsApp */
@@ -337,8 +336,12 @@ legend,.campo label{display:block;padding:0;margin-bottom:9px;font-weight:550;fo
   .hero-texto{height:auto;padding:118px 0 104vw}
   .hero-foto{width:100%;height:112vw;object-position:32% 0}
   .hero::after{height:22vw}
-  .resuelve-grilla{gap:16px}
-  .pantalla{top:76px;aspect-ratio:3/2}
+  .casos{gap:14px}
+  .caso:nth-child(n){grid-column:1/-1}
+  .caso.ancha{display:flex}
+  .ancha .caso-img{flex:none;align-self:stretch;margin-top:var(--aire)}
+  .caso:first-child .caso-img{min-height:300px}
+  .caso-img{min-height:220px}
   .proceso-foto{width:100%;object-position:30% 0}
   .proceso ol{grid-template-columns:minmax(0,1fr);gap:14px}
   .proceso li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:18px;align-items:center}
@@ -390,8 +393,8 @@ legend,.campo label{display:block;padding:0;margin-bottom:9px;font-weight:550;fo
 .carga::before{background:#d9e8f3}
 .carga::after{background:#0b2545}
 .carga-logo{position:relative;z-index:1;display:grid;justify-items:center;gap:22px;font-weight:600;font-size:1.35rem;letter-spacing:-.02em}
-.carga-logo svg{width:132px;height:auto;overflow:visible}
-.carga-logo path{fill:#fdfeff;fill-opacity:0;stroke:#fdfeff;stroke-width:.7;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.carga-logo svg{width:min(230px,60vw);height:auto;overflow:visible}
+.carga-logo path{fill:#fdfeff;fill-opacity:0;stroke:#fdfeff;stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
 .nieve{position:absolute;z-index:-1;left:0;top:0;width:100%;height:100vh;pointer-events:none;mask-image:linear-gradient(#000 70%,transparent);-webkit-mask-image:linear-gradient(#000 70%,transparent)}
 .cargando .nieve{position:fixed;z-index:101;mask-image:none;-webkit-mask-image:none}
 
@@ -460,3 +463,8 @@ legend,.campo label{display:block;padding:0;margin-bottom:9px;font-weight:550;fo
 }
 h1 span{display:inline-block}
 .n0{--n:0}.n1{--n:1}.n2{--n:2}.n3{--n:3}.n4{--n:4}
+/* Celulares muy angostos: que el logo, el tema y el menú entren en una línea */
+@media (max-width:339px){
+  .nav .marca{gap:6px;padding:0 9px;font-size:.82rem}
+  .js .burger,.nav-tema{width:48px}
+}

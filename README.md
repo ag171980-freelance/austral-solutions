@@ -67,7 +67,7 @@ Todas sin derechos de autor: se pueden usar comercialmente y no hace falta nombr
 
 ## Pendiente
 
-- Logo, y con él `og:image` (1200 x 630) e ícono para iPhone.
+- `og:image` (1200 x 630) e ícono para iPhone, con el logo (`assets/img/logo.svg`).
 - Corregir el borrador de preguntas frecuentes.
 - Foto Express: cuando esté publicada, cambiar el aviso por el enlace.
 - Foto en "Quién está detrás" (`public/assets/img/alexis.webp`; el lugar está marcado en `index.html`).

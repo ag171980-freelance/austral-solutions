@@ -71,7 +71,7 @@
 
   // Lo que aparece al bajar. Cada grupo entra escalonado.
   function prepararAparicion() {
-    const grupos = ['.resuelve > h2', '.pantalla', '.casos', '.proyectos > h2', '.trabajo', '.valores h2', '.valores dl > *', '.proceso h2',
+    const grupos = ['.resuelve > h2', '.caso', '.casos-mas', '.proyectos > h2', '.trabajo', '.valores h2', '.valores dl > *', '.proceso h2',
       '.proceso li', '.autor > *', '.preguntas > h2', '.lista details', '.contacto-txt > *', '#form'];
     const lista = [];
     grupos.forEach((s) => document.querySelectorAll(s).forEach((el, i) => {
@@ -165,26 +165,6 @@
 
   /* WhatsApp flotante: se esconde mientras se ve Contacto */
   new IntersectionObserver(([e]) => $('#wa').classList.toggle('oculto', e.isIntersecting), { rootMargin: '0px 0px -20% 0px' }).observe($('#contacto'));
-
-  /* ¿Te pasa algo de esto?: al elegir un caso se muestra su imagen */
-  const casos = $('.casos');
-  const caso = [...casos.children];
-  const pantallas = [...$('.pantalla').children];
-  function elegir(n) {
-    caso.forEach((c, i) => {
-      c.classList.toggle('activo', i === n);
-      c.querySelector('button').setAttribute('aria-pressed', String(i === n));
-      pantallas[i].classList.toggle('activo', i === n);
-    });
-    casos.style.setProperty('--y', caso[n].offsetTop + 'px');
-    casos.style.setProperty('--h', caso[n].offsetHeight + 'px');
-  }
-  const pasarA = (i) => { casos.classList.add('desliza'); elegir(i); };
-  caso.forEach((c, i) => {
-    c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pasarA(i); });
-    c.querySelector('button').addEventListener('click', () => pasarA(i));
-  });
-  new ResizeObserver(() => elegir(caso.findIndex((c) => c.classList.contains('activo')))).observe(casos);
 
   // En la galería, tocar cualquier parte de la imagen abre el sitio, si está publicado
   document.querySelectorAll('.trabajo-img').forEach((t) => t.addEventListener('click', (e) => {
