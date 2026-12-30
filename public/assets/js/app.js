@@ -161,7 +161,7 @@
   document.addEventListener('click', (e) => { if (abierto() && !nav.contains(e.target)) abrirMenu(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && abierto()) { abrirMenu(false); burger.focus(); } });
   nav.addEventListener('focusout', (e) => { if (abierto() && e.relatedTarget && !nav.contains(e.relatedTarget)) abrirMenu(false); });
-  matchMedia('(min-width: 1100px)').addEventListener('change', () => abrirMenu(false));
+  matchMedia('(min-width: 1200px)').addEventListener('change', () => abrirMenu(false));
 
   /* WhatsApp flotante: se esconde mientras se ve Contacto */
   new IntersectionObserver(([e]) => $('#wa').classList.toggle('oculto', e.isIntersecting), { rootMargin: '0px 0px -20% 0px' }).observe($('#contacto'));
@@ -186,30 +186,22 @@
   });
   new ResizeObserver(() => elegir(caso.findIndex((c) => c.classList.contains('activo')))).observe(casos);
 
-  /* Detalle de cada proyecto */
-  document.querySelectorAll('[data-abre]').forEach((b) => b.addEventListener('click', () => {
-    const d = document.getElementById(b.dataset.abre);
-    d.showModal();
-    d.scrollTop = 0;
-  }));
-  // En la galería, tocar cualquier parte de la imagen también abre el detalle
+  // En la galería, tocar cualquier parte de la imagen abre el sitio, si está publicado
   document.querySelectorAll('.trabajo-img').forEach((t) => t.addEventListener('click', (e) => {
-    if (!e.target.closest('a, button')) t.querySelector('[data-abre]').click();
-  }));
-  document.querySelectorAll('.detalle').forEach((d) => d.addEventListener('click', (e) => {
-    if (e.target === d || e.target.closest('.cerrar')) d.close(); // fondo o cruz
+    if (!e.target.closest('a')) t.querySelector('a')?.click();
   }));
 
   /* Tema */
   const root = document.documentElement;
-  const tema = $('#tema');
-  tema.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
-  tema.addEventListener('click', () => {
+  const temas = document.querySelectorAll('[data-tema]'); // el botón del menú y el del pie
+  const marcarTema = () => temas.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')));
+  marcarTema();
+  temas.forEach((b) => b.addEventListener('click', () => {
     const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = t;
-    tema.setAttribute('aria-pressed', String(t === 'dark'));
+    marcarTema();
     try { localStorage.setItem('austral-theme', t); } catch (e) { /* sin guardar */ }
-  });
+  }));
 
   /* Formulario: lo recibe contacto.php, que valida otra vez y manda el mail.
      Estas validaciones ayudan a quien escribe, no son una barrera. */

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Austral Solutions | Soluciones digitales para tu negocio</title>
-<meta name="description" content="Diseñamos y programamos webs, tiendas online y sistemas de gestión para comercios. Conocé los proyectos y contanos qué necesita tu negocio.">
+<meta name="description" content="Diseñamos y programamos webs, tiendas online y sistemas de gestión para comercios. Conocé nuestros trabajos y contanos qué necesita tu negocio.">
 <meta name="theme-color" content="#003c7c">
 <link rel="canonical" href="https://australsolutions.com.ar/">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/js/tema.js"></script>
-<link rel="stylesheet" href="assets/css/styles.css?v=2">
+<link rel="stylesheet" href="assets/css/styles.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,7 +28,7 @@
   "email": "info@australsolutions.com.ar",
   "telephone": "+5491123892614",
   "areaServed": "AR",
-  "founder": {"@type": "Person", "name": "Alexis Nicolas Gutierrez", "jobTitle": "Desarrollador web"}
+  "founder": {"@type": "Person", "name": "Alexis Nicolas Gutierrez", "jobTitle": "Programador web"}
 }
 </script>
 </head>
@@ -49,13 +49,20 @@
   <div class="nav-links">
     <div class="nav-opcs" id="menu">
       <a class="nav-opc" href="#resolvemos">Qué resolvemos</a>
-      <a class="nav-opc" href="#proyectos">Proyectos</a>
+      <a class="nav-opc" href="#proyectos">Trabajos</a>
       <a class="nav-opc" href="#valores">Cómo trabajamos</a>
       <a class="nav-opc" href="#sobre-mi">Sobre mí</a>
       <a class="nav-opc" href="#preguntas">Preguntas</a>
       <a class="nav-opc nav-contacto" href="#contacto">Escribinos</a>
     </div>
-    <a class="btn btn-nieve btn-chico" href="#contacto">Escribinos</a>
+    <div class="nav-der">
+      <!-- Phosphor: moon-bold / sun-bold -->
+      <button type="button" class="nav-tema" data-tema aria-pressed="false" aria-label="Modo oscuro" title="Cambiar entre modo claro y oscuro">
+        <svg class="luna" width="22" height="22" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg>
+        <svg class="sol" width="22" height="22" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg>
+      </button>
+      <a class="btn btn-nieve btn-chico" href="#contacto">Escribinos</a>
+    </div>
     <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -67,7 +74,7 @@
     <p>Diseñamos webs, tiendas online y sistemas de gestión que se adaptan a tu forma de trabajar.</p>
     <div class="acciones">
       <a class="btn btn-nieve" href="#contacto">Escribinos</a>
-      <a class="btn btn-borde" href="#proyectos">Ver proyectos</a>
+      <a class="btn btn-borde" href="#proyectos">Ver trabajos</a>
     </div>
   </div>
 </header>
@@ -106,9 +113,9 @@
   </section>
 
   <section class="proyectos ancho" id="proyectos" aria-labelledby="t-proyectos">
-    <h2 id="t-proyectos">Proyectos</h2>
+    <h2 id="t-proyectos">Nuestros Trabajos</h2>
 
-    <!-- Para sumar un proyecto: un <li> acá (el más nuevo primero) y su <dialog> más abajo.
+    <!-- Para sumar un proyecto: un <li> acá, el más nuevo primero.
          La imagen es una captura larga del sitio, de 1280 px de ancho -->
     <ul class="trabajos">
       <li class="trabajo">
@@ -118,7 +125,6 @@
             <p>Tienda para pedir fotos impresas desde el celular, con un panel para manejar pedidos, precios y envíos.</p>
             <div class="trabajo-links">
               <span>Muy pronto online</span>
-              <button type="button" data-abre="d-foto" aria-label="Ver más sobre Foto Express Ushuaia">Ver más</button>
             </div>
           </div>
         </div>
@@ -130,7 +136,6 @@
             <p>Plataforma para cantar tango con pistas de orquesta, cada uno en su tono.</p>
             <div class="trabajo-links">
               <a href="https://tangofestival.app/" target="_blank" rel="noopener" aria-label="Ver el sitio de Tango Festival">Ver el sitio</a>
-              <button type="button" data-abre="d-tango" aria-label="Ver más sobre Tango Festival">Ver más</button>
             </div>
           </div>
         </div>
@@ -142,7 +147,6 @@
             <p>Web de comercio exterior para pymes, con calculadora de importación.</p>
             <div class="trabajo-links">
               <a href="https://despatransportes.com.ar/" target="_blank" rel="noopener" aria-label="Ver el sitio de Despa Transportes">Ver el sitio</a>
-              <button type="button" data-abre="d-despa" aria-label="Ver más sobre Despa Transportes">Ver más</button>
             </div>
           </div>
         </div>
@@ -154,114 +158,12 @@
             <p>Sitio de una productora musical, con catálogo y venta de pistas para cantantes.</p>
             <div class="trabajo-links">
               <a href="https://rialproducciones.com/" target="_blank" rel="noopener" aria-label="Ver el sitio de Rial Producciones">Ver el sitio</a>
-              <button type="button" data-abre="d-rial" aria-label="Ver más sobre Rial Producciones">Ver más</button>
             </div>
           </div>
         </div>
       </li>
     </ul>
   </section>
-
-  <dialog class="detalle" id="d-foto" aria-labelledby="d-foto-t">
-    <div class="detalle-cab">
-      <h2 id="d-foto-t">Foto Express Ushuaia</h2>
-      <button type="button" class="cerrar" aria-label="Cerrar"><svg width="22" height="22" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
-    </div>
-    <div class="detalle-cuerpo">
-      <p class="bajada">Tienda online y panel de gestión para un local de fotografía de Ushuaia.</p>
-      <div class="detalle-txt">
-        <div>
-          <h3>La tienda</h3>
-          <p>El cliente sube sus fotos, elige tamaño y papel, y ve el precio final antes de pedir.</p>
-        </div>
-        <div>
-          <h3>El panel</h3>
-          <p>El local sigue cada pedido por estado y maneja precios, descuentos, envíos y textos por su cuenta.</p>
-        </div>
-      </div>
-      <!-- Cuando esté publicado, cambiar esta línea por un botón "Ir a la página" a https://fotoexpressushuaia.com.ar/ -->
-      <p class="pronto">En desarrollo. Muy pronto en fotoexpressushuaia.com.ar</p>
-      <figure>
-        <img src="assets/img/fotoexpress-panel.webp" width="2160" height="1350" loading="lazy" alt="Panel con los pedidos ordenados por estado">
-        <figcaption>El panel ordena los pedidos por estado. Los datos de la imagen son de ejemplo.</figcaption>
-      </figure>
-    </div>
-  </dialog>
-
-  <dialog class="detalle" id="d-tango" aria-labelledby="d-tango-t">
-    <div class="detalle-cab">
-      <h2 id="d-tango-t">Tango Festival</h2>
-      <button type="button" class="cerrar" aria-label="Cerrar"><svg width="22" height="22" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
-    </div>
-    <div class="detalle-cuerpo">
-      <p class="bajada">Plataforma online para cantar tango con pistas grabadas por orquesta.</p>
-      <div class="detalle-txt">
-        <div>
-          <h3>El cliente</h3>
-          <p>Rial Producciones ofrece en Tango Festival su catálogo de miles de pistas a cantantes, estudiantes y profesores.</p>
-        </div>
-        <div>
-          <h3>Qué permite hacer</h3>
-          <p>Buscar un tango, cambiarle el tono y el tempo, seguir la letra, activar una guía vocal y armar listados para un show.</p>
-        </div>
-      </div>
-      <a class="btn btn-cielo" href="https://tangofestival.app/" target="_blank" rel="noopener">Ir a la página</a>
-      <figure>
-        <img src="assets/img/tango-reproductor.webp" width="2160" height="1350" loading="lazy" alt="Reproductor con controles de tono, tempo y guía vocal">
-        <figcaption>El reproductor cambia el tono y el tempo desde el navegador.</figcaption>
-      </figure>
-    </div>
-  </dialog>
-
-  <dialog class="detalle" id="d-despa" aria-labelledby="d-despa-t">
-    <div class="detalle-cab">
-      <h2 id="d-despa-t">Despa Transportes</h2>
-      <button type="button" class="cerrar" aria-label="Cerrar"><svg width="22" height="22" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
-    </div>
-    <div class="detalle-cuerpo">
-      <p class="bajada">Sitio de una empresa que acompaña a pymes argentinas a importar.</p>
-      <div class="detalle-txt">
-        <div>
-          <h3>El cliente</h3>
-          <p>Despa se ocupa de la importación de punta a punta: compra, flete, aduana y entrega.</p>
-        </div>
-        <div>
-          <h3>Qué permite hacer</h3>
-          <p>Conocer los servicios y las membresías, calcular una importación y pedir una cotización por WhatsApp.</p>
-        </div>
-      </div>
-      <a class="btn btn-cielo" href="https://despatransportes.com.ar/" target="_blank" rel="noopener">Ir a la página</a>
-      <figure>
-        <img src="assets/img/despa-calculadora.webp" width="2160" height="1350" loading="lazy" alt="Calculadora de importación de Despa Transportes">
-        <figcaption>La calculadora da un valor aproximado de la importación.</figcaption>
-      </figure>
-    </div>
-  </dialog>
-
-  <dialog class="detalle" id="d-rial" aria-labelledby="d-rial-t">
-    <div class="detalle-cab">
-      <h2 id="d-rial-t">Rial Producciones</h2>
-      <button type="button" class="cerrar" aria-label="Cerrar"><svg width="22" height="22" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
-    </div>
-    <div class="detalle-cuerpo">
-      <p class="bajada">Sitio de una productora de Buenos Aires dedicada a la música desde 1978.</p>
-      <div class="detalle-txt">
-        <div>
-          <h3>El cliente</h3>
-          <p>Vende pistas para cantantes y ofrece arreglos, grabación y mastering.</p>
-        </div>
-        <div>
-          <h3>Qué permite hacer</h3>
-          <p>Buscar pistas por título, comprarlas online y conocer los servicios del estudio.</p>
-        </div>
-      </div>
-      <a class="btn btn-cielo" href="https://rialproducciones.com/" target="_blank" rel="noopener">Ir a la página</a>
-      <figure>
-        <img src="assets/img/rial-pistas.webp" width="2160" height="1350" loading="lazy" alt="Catálogo de pistas de tango con buscador">
-        <figcaption>El catálogo se recorre por título o por letra.</figcaption>
-      </figure>
-    </div>
-  </dialog>
 
   <section class="valores ancho" id="valores" aria-labelledby="t-valores">
     <div class="valores-foto">
@@ -313,7 +215,7 @@
     <div class="autor-txt">
       <h2 id="t-sobre">Quién está detrás</h2>
       <p class="autor-nombre">Alexis Nicolas Gutierrez</p>
-      <p class="autor-rol">Desarrollador web</p>
+      <p class="autor-rol">Programador Web con amplia experiencia</p>
       <p>Trabajo en desarrollo web de forma profesional hace más de 5 años, con proyectos en diversos rubros.</p>
       <p>En Austral Solutions hablás directamente conmigo, desde la primera charla hasta que el sistema está funcionando.</p>
     </div>
@@ -332,16 +234,16 @@
   <section class="preguntas ancho" id="preguntas" aria-labelledby="t-preguntas">
     <h2 id="t-preguntas">Preguntas frecuentes</h2>
     <div class="lista">
-      <details name="preguntas" open><summary>¿Cuánto cuesta?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>No hay un precio fijo, porque cada solución es personalizada. Primero hacemos un relevamiento de lo que necesita tu negocio y con eso definimos el precio. El relevamiento y el presupuesto son sin cargo.</p></details>
-      <details name="preguntas"><summary>¿Cuánto tarda?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Entre 1 semana y 1 mes como máximo, según el tamaño del proyecto. El plazo corre desde que tenemos todo el material y va escrito en la propuesta. Avanzamos por etapas para que veas partes funcionando antes del final.</p></details>
+      <details name="preguntas" open><summary>¿Cuánto cuesta?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>No hay un precio fijo, porque cada solución es personalizada. Primero hacemos un relevamiento de lo que necesita tu negocio y con eso definimos el precio. La consulta, el relevamiento y el presupuesto son sin cargo.</p></details>
+      <details name="preguntas"><summary>¿Cuánto tarda?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Entre una semana y un mes como máximo, según el tamaño del proyecto. El plazo corre desde que tenemos todo el material y va escrito en la propuesta. Avanzamos por etapas para que veas partes funcionando antes del final.</p></details>
       <details name="preguntas"><summary>¿Cómo se paga?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>En etapas: una parte para empezar y el resto a medida que entregamos. Las fechas y los montos quedan escritos en la propuesta.</p></details>
-      <details name="preguntas"><summary>¿Qué necesito tener para empezar?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Con contarnos cómo trabajás alcanza. Si ya tenés logo, fotos o textos, los usamos. Si no, te decimos qué hace falta y te ayudamos a prepararlo.</p></details>
+      <details name="preguntas"><summary>¿Qué necesito tener para empezar?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Con contarnos cómo trabajás alcanza. Si ya tenés logo, fotos o textos, los usamos. Si no, te comentamos qué hace falta y te ayudamos a prepararlo.</p></details>
       <details name="preguntas"><summary>¿El dominio y el hosting están incluidos?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Se contratan aparte y quedan a tu nombre, para que el sitio sea siempre tuyo. Te recomendamos cuál elegir y nos ocupamos de configurarlo.</p></details>
-      <details name="preguntas"><summary>¿Qué pasa después de publicarlo?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Te enseñamos a usarlo y corregimos cualquier falla de lo que entregamos. Si después querés sumar funciones o un mantenimiento mensual, lo presupuestamos aparte.</p></details>
-      <details name="preguntas"><summary>¿Voy a poder cambiar precios y textos?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Sí, si el proyecto incluye un panel. Definimos juntos qué querés manejar vos y lo dejamos preparado para eso.</p></details>
-      <details name="preguntas"><summary>Ya tengo una web, ¿la pueden mejorar?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Sí. La revisamos y te decimos qué conviene conservar y qué rehacer.</p></details>
-      <details name="preguntas"><summary>¿Puedo cobrar con Mercado Pago?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Sí. Se conecta con tu propia cuenta, así la plata te llega directo a vos.</p></details>
-      <details name="preguntas"><summary>¿Trabajan con negocios de todo el país?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Sí. Trabajamos a distancia, por WhatsApp, mail y videollamada.</p></details>
+      <details name="preguntas"><summary>¿Qué pasa después de publicarlo?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Te enseñamos a usarlo y tenés un mes para resolver dudas y pedirnos correcciones sobre lo que entregamos. Después de ese mes, cualquier corrección se presupuesta aparte, igual que sumar funciones o un mantenimiento mensual.</p></details>
+      <details name="preguntas"><summary>¿Voy a poder cambiar precios y textos?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Sí, si el proyecto incluye un panel de administración. Definimos juntos qué querés manejar vos y lo dejamos preparado para eso.</p></details>
+      <details name="preguntas"><summary>Ya tengo una web, ¿la pueden mejorar?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Sí. La revisamos y te comentamos qué conviene conservar y qué rehacer.</p></details>
+      <details name="preguntas"><summary>¿Puedo cobrar con Mercado Pago?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Sí. Se conecta con tu propia cuenta, así la plata te llega directo a vos. Nosotros no vamos a tener acceso a tu dinero ni a nada de tu cuenta.</p></details>
+      <details name="preguntas"><summary>¿Trabajan con negocios de todo el país?<svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Sí. Trabajamos a distancia, por WhatsApp, mail o videollamada.</p></details>
     </div>
   </section>
 
@@ -397,7 +299,7 @@
       Austral Solutions
     </a>
     <a href="#resolvemos">Qué resolvemos</a>
-    <a href="#proyectos">Proyectos</a>
+    <a href="#proyectos">Trabajos</a>
     <a href="#valores">Cómo trabajamos</a>
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#preguntas">Preguntas</a>
@@ -407,7 +309,7 @@
     <p>© 2026 Austral Solutions, de Alexis Nicolas Gutierrez</p>
     <a href="terminos.html">Términos y condiciones</a>
     <a href="privacidad.html">Política de privacidad</a>
-    <button type="button" id="tema" aria-pressed="false">
+    <button type="button" id="tema" data-tema aria-pressed="false">
       <!-- Phosphor: moon-bold -->
       <svg width="20" height="20" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg>
       Modo oscuro
@@ -423,6 +325,6 @@
     <button type="button" aria-label="Cerrar aviso"><svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
   </div>
 </div>
-<script src="assets/js/app.js?v=4" defer></script>
+<script src="assets/js/app.js?v=5" defer></script>
 </body>
 </html>

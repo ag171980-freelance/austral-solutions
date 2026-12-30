@@ -32,7 +32,7 @@ http_response_code(404);
     <p>Error 404: la página que buscás no existe o cambió de dirección.</p>
     <div class="acciones">
       <a class="btn btn-nieve" href="/">Volver al inicio</a>
-      <a class="btn btn-borde" href="/#proyectos">Ver proyectos</a>
+      <a class="btn btn-borde" href="/#proyectos">Ver trabajos</a>
     </div>
   </div>
 </main>

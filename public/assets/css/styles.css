@@ -36,9 +36,8 @@ a{color:inherit;text-underline-offset:.22em}
 ::-webkit-scrollbar-track{background:var(--fondo)}
 ::-webkit-scrollbar-thumb{min-height:56px;border:4px solid transparent;border-radius:14px;background:linear-gradient(#5f9fd6,var(--cielo)) padding-box}
 ::-webkit-scrollbar-thumb:hover{border-width:3px}
-.detalle::-webkit-scrollbar-track{margin-block:20px;background:none}
 textarea::-webkit-scrollbar-track{background:none}
-@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--cielo) var(--fondo)}.detalle,textarea{scrollbar-color:var(--cielo) transparent}}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--cielo) var(--fondo)}textarea{scrollbar-color:var(--cielo) transparent}}
 .ancho{width:min(var(--max),100% - clamp(40px,8vw,128px));margin-inline:auto}
 .saltar{position:absolute;left:16px;top:-80px;z-index:3;background:var(--tinta);color:var(--fondo);padding:12px 18px;border-radius:10px}
 .saltar:focus{top:12px}
@@ -69,11 +68,17 @@ textarea::-webkit-scrollbar-track{background:none}
 .nav{position:fixed;z-index:10;top:18px;left:0;right:0;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;color:#fdfeff;pointer-events:none}
 .nav-links{display:contents}
 .nav .marca,.nav-opcs,.nav .btn{pointer-events:auto;height:60px;border-radius:16px;box-shadow:inset 0 0 0 1px rgb(217 232 243/.2),0 14px 30px -12px rgb(3 20 44/.55)}
-.nav .marca,.nav-opcs{background:rgb(9 38 76/.88);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%)}
-@media (prefers-reduced-transparency:reduce){.nav .marca,.nav-opcs{background:#09264c;backdrop-filter:none;-webkit-backdrop-filter:none}}
+.nav .marca,.nav-opcs,.nav-tema{background:rgb(9 38 76/.88);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%)}
+@media (prefers-reduced-transparency:reduce){.nav .marca,.nav-opcs,.nav-tema{background:#09264c;backdrop-filter:none;-webkit-backdrop-filter:none}}
 .nav .marca{justify-self:start;padding:0 20px 0 18px}
 .nav .btn{justify-self:end;padding:0 24px;border:0;box-shadow:0 0 0 1px rgb(11 37 69/.16),0 14px 30px -12px rgb(3 20 44/.55)}
 .nav .btn:hover{background:#09264c;color:#fdfeff}
+.nav-der{justify-self:end;display:flex;gap:12px}
+/* Muestra a qué modo se pasa: luna en claro, sol en oscuro */
+.nav-tema{display:none;place-items:center;pointer-events:auto;width:60px;height:60px;padding:0;border:0;border-radius:16px;color:inherit;box-shadow:inset 0 0 0 1px rgb(217 232 243/.2),0 14px 30px -12px rgb(3 20 44/.55);cursor:pointer;transition:background-color .2s,color .2s}
+.js .nav-tema{display:grid}
+.nav-tema:hover{background:#fdfeff;color:#0b2545}
+[data-theme=dark] .luna,:root:not([data-theme=dark]) .sol{display:none}
 /* Una sola placa clara se desliza entre las opciones: app.js le pasa --x y --w.
    Descansa en la sección que se está viendo y va a la opción que se señala. */
 .nav-opcs{position:relative;isolation:isolate;display:flex;padding:0 6px}
@@ -162,7 +167,8 @@ details p{padding:0 24px 22px;max-width:40em;color:var(--tinta-2)}
 .trabajos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,2.4vw,40px);margin-top:clamp(24px,3vw,44px)}
 .trabajo{grid-column:span 5}
 .trabajo:is(:nth-child(4n+1),:nth-child(4n)){grid-column:span 7}
-.trabajo-img{container-type:size;height:clamp(340px,36vw,620px);overflow:hidden;overflow:clip;position:relative;cursor:pointer;border-radius:8px}
+.trabajo-img{container-type:size;height:clamp(340px,36vw,620px);overflow:hidden;overflow:clip;position:relative;border-radius:8px}
+.trabajo-img:has(a){cursor:pointer}
 .trabajo-img::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--borde) 35%,transparent)}
 .trabajo-img img{width:100%;height:auto}
 /* El texto va adentro: sube al señalar la imagen o al llegar con el teclado.
@@ -173,8 +179,8 @@ details p{padding:0 24px 22px;max-width:40em;color:var(--tinta-2)}
 .trabajo-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px;font-weight:500}
 .trabajo-links>*{padding:8px 0}
 .trabajo-links span{color:#d3e2ee}
-.trabajo-links :is(a,button){border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;cursor:pointer}
-.trabajo-links :is(a,button):hover{text-decoration-thickness:2px}
+.trabajo-links a{text-decoration-thickness:1px;text-underline-offset:.3em}
+.trabajo-links a:hover{text-decoration-thickness:2px}
 .trabajo-links a{position:relative;z-index:1}
 .trabajo-links :focus-visible{outline-color:#fdfeff}
 @media (hover:hover){
@@ -182,23 +188,6 @@ details p{padding:0 24px 22px;max-width:40em;color:var(--tinta-2)}
   .trabajo:is(:hover,:focus-within) .trabajo-txt{transform:none}
 }
 @media (hover:none){.trabajo p{display:none}}
-.cerrar{display:grid;place-items:center;width:52px;height:52px;flex:none;border:1.5px solid var(--borde);border-radius:10px;background:none;color:var(--tinta);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
-.cerrar:hover{background:var(--cielo);border-color:var(--cielo);color:#fdfeff}
-
-/* Detalle de un proyecto */
-html:has(dialog[open]){overflow:hidden}
-.detalle{width:min(960px,100% - 32px);max-height:min(900px,100dvh - 48px);margin:auto;padding:0;border:0;border-radius:24px;background:var(--panel);color:var(--tinta);overflow:hidden auto;overscroll-behavior:contain}
-.detalle::backdrop{background:rgb(6 22 46/.7)}
-.detalle-cab{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px clamp(20px,4vw,44px);background:var(--panel)}
-.detalle-cab h2{font-size:clamp(1.6rem,3.4vw,2.5rem)}
-.detalle-cuerpo{padding:4px clamp(20px,4vw,44px) clamp(24px,4vw,44px)}
-.bajada{font-size:1.2rem;color:var(--tinta-2);max-width:36em}
-.detalle-txt{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;margin:28px 0}
-.detalle-txt h3{font-size:1.15rem;letter-spacing:-.015em;color:var(--acento);margin-bottom:6px}
-.pronto{display:inline-block;padding:12px 18px;border-radius:10px;background:var(--hielo);font-weight:500}
-figure{margin-top:32px}
-figure img{width:100%;border-radius:14px}
-figcaption{margin-top:12px;color:var(--tinta-2)}
 
 /* Cómo trabajamos */
 .valores{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,112px);padding-block:clamp(88px,11vw,168px);align-items:center}
@@ -299,13 +288,13 @@ legend,.campo label{display:block;padding:0;margin-bottom:9px;font-weight:550;fo
 .burger{display:none}
 .nav-contacto{display:none}
 
-@media (max-width:1100px){
+@media (max-width:1290px){
   .nav{grid-template-columns:auto 1fr auto}
   .nav-opcs{justify-self:center}
   .nav-opc{padding:0 10px}
   .nav .marca,.nav .btn{padding-inline:16px}
 }
-@media (max-width:1099px){
+@media (max-width:1199px){
   .nav:not(.nav-simple){grid-template-columns:1fr auto auto}
   .js .burger{display:block;pointer-events:auto;position:relative;width:60px;height:60px;padding:0;border:0;border-radius:16px;background:rgb(9 38 76/.88);color:inherit;box-shadow:inset 0 0 0 1px rgb(217 232 243/.2),0 14px 30px -12px rgb(3 20 44/.55);cursor:pointer;-webkit-tap-highlight-color:transparent}
   .burger span{position:absolute;left:50%;top:50%;width:24px;height:2.5px;margin:-1.25px 0 0 -12px;border-radius:2px;background:currentColor}
@@ -321,6 +310,8 @@ legend,.campo label{display:block;padding:0;margin-bottom:9px;font-weight:550;fo
   .nav-opcs .nav-opc.sobre{background:rgb(253 254 255/.12);color:#fdfeff}
   .nav-opcs .nav-opc:focus-visible{outline-color:#fdfeff}
   .nav.abierto .nav-opcs{visibility:visible;opacity:1;transform:none;clip-path:inset(0 0 0 0 round 20px)}
+}
+@media (max-width:1099px){
   .resuelve-grilla{grid-template-columns:minmax(0,1fr)}
   /* La imagen queda a la vista mientras se recorren los casos */
   .pantalla{order:-1;position:sticky;top:90px;z-index:1;align-self:start;min-height:0;aspect-ratio:16/10}
@@ -336,7 +327,8 @@ legend,.campo label{display:block;padding:0;margin-bottom:9px;font-weight:550;fo
   .nav .marca svg{width:clamp(23px,7.2vw,30px);height:auto}
   .nav .btn{padding:0 clamp(12px,4.4vw,18px)}
   .nav:not(.nav-simple){gap:8px}
-  .js .burger{width:54px;height:54px}
+  .js .burger,.nav-tema{width:54px;height:54px}
+  .nav-der{gap:8px}
   .wa{width:56px;height:56px}
   .toast{top:78px;right:16px}
   .pie-legal{flex-direction:column;align-items:flex-start}
@@ -345,7 +337,6 @@ legend,.campo label{display:block;padding:0;margin-bottom:9px;font-weight:550;fo
   .hero-texto{height:auto;padding:118px 0 104vw}
   .hero-foto{width:100%;height:112vw;object-position:32% 0}
   .hero::after{height:22vw}
-  .detalle-txt{grid-template-columns:minmax(0,1fr)}
   .resuelve-grilla{gap:16px}
   .pantalla{top:76px;aspect-ratio:3/2}
   .proceso-foto{width:100%;object-position:30% 0}
@@ -366,12 +357,11 @@ legend,.campo label{display:block;padding:0;margin-bottom:9px;font-weight:550;fo
   .pie-fila{flex-direction:column;align-items:flex-start}
 }
 
-@media (max-width:480px){
-  .js .nav:not(.nav-simple){grid-template-columns:1fr auto}
+@media (max-width:560px){
   .js .nav:not(.nav-simple) .btn{display:none}
   .js .nav-opcs .nav-contacto{display:flex;justify-content:center;margin-top:8px;background:#fdfeff;color:#0b2545}
 }
-@media (max-width:1099px) and (prefers-reduced-motion:no-preference){
+@media (max-width:1199px) and (prefers-reduced-motion:no-preference){
   .burger span{transition:transform .45s var(--suave),opacity .2s}
   .nav-opcs{transition:clip-path .5s var(--suave),transform .5s var(--suave),opacity .25s,visibility 0s .5s}
   .nav.abierto .nav-opcs{transition-delay:0s}
@@ -449,11 +439,6 @@ legend,.campo label{display:block;padding:0;margin-bottom:9px;font-weight:550;fo
   .ap-foto.visto img{transform:none}
 
   /* Detalle de proyecto y preguntas (donde el navegador lo soporta) */
-  .detalle{opacity:0;transform:translateY(40px);transition:opacity .3s,transform .45s var(--suave),overlay .3s allow-discrete,display .3s allow-discrete}
-  .detalle[open]{opacity:1;transform:none}
-  .detalle::backdrop{opacity:0;transition:opacity .3s,overlay .3s allow-discrete,display .3s allow-discrete}
-  .detalle[open]::backdrop{opacity:1}
-  @starting-style{.detalle[open]{opacity:0;transform:translateY(40px)}.detalle[open]::backdrop{opacity:0}}
   @supports (interpolate-size:allow-keywords){
     .lista{interpolate-size:allow-keywords}
     details::details-content{height:0;overflow:clip;transition:height .35s var(--suave),content-visibility .35s allow-discrete}

@@ -19,7 +19,7 @@ Con `log` los mails no salen: quedan en `storage/mails.log`. `?theme=dark` fuerz
 | `config/` | Datos de la casilla y del bot. `config.php` no se sube a git |
 | `lib/` | PHPMailer |
 | `storage/` | Límite de envíos y mails de prueba. Privada |
-| `borradores/` | Material guardado que no se publica: fichas de Carilla y de la demo de revelado, y capturas viejas |
+| `borradores/` | Material guardado que no se publica: fichas de Carilla y de la demo de revelado, detalles de los proyectos, y capturas viejas |
 
 ## Publicar en el hosting
 
@@ -47,8 +47,8 @@ Hace falta la extensión `curl` de PHP.
 
 ## Sumar un proyecto
 
-1. Guardar sus capturas en `public/assets/img/` (webp, 2160 x 1350).
-2. En `public/index.html`, copiar un `<li class="trabajo">` (el más nuevo va primero) y su `<dialog>`. La imagen de la galería es una captura larga de la página, de 1280 px de ancho. El `data-abre` del botón tiene que coincidir con el `id` del `<dialog>`.
+1. Guardar en `public/assets/img/` una captura larga de la página (webp, 1280 px de ancho).
+2. En `public/index.html`, copiar un `<li class="trabajo">`; el más nuevo va primero.
 
 ## Diseño
 
